@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.eminence2.tvdata" name="Eminence 2 TV Data" version="1.0.0" provider-name="local">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="script.module.requests" version="2.25.0"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="kodi.context.item">
+        <menu id="kodi.core.main">
+            <item library="default.py">
+                <label>TMDb Info</label>
+                <visible>!String.IsEmpty(ListItem.Title) + [Window.IsActive(TVGuide) | Window.IsActive(TVChannels) | Window.IsActive(TVRecordings) | Window.IsActive(TVSearch)]</visible>
+            </item>
+        </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <summary lang="de_DE">TMDb-Komplettinfos direkt aus dem PVR-EPG</summary>
+        <summary lang="en_GB">Full TMDb movie and TV show info from PVR EPG</summary>
+        <description lang="de_DE">Sucht Filme und Serien aus dem PVR-EPG automatisch auf The Movie Database (TMDb) und zeigt Handlung, Bewertung, FSK, Cast und Artwork direkt im nativen Skin-Infodialog an.</description>
+        <description lang="en_GB">Looks up movies and TV shows from PVR EPG on TMDb and displays full details in Kodi's native video info dialog.</description>
+        <license>MIT</license>
+    </extension>
+</addon>
