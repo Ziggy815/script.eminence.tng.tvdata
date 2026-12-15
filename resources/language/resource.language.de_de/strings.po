@@ -1,0 +1,43 @@
+# Kodi Media Center language file
+# Addon Name: Eminence TNG TV Data
+# Addon id: script.eminence.tng.tvdata
+msgid ""
+msgstr ""
+"Project-Id-Version: script.eminence.tng.tvdata\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "#30001"
+msgid "TMDb"
+msgstr "TMDb"
+
+msgctxt "#30002"
+msgid "TMDb API Key"
+msgstr "TMDb API-Schlüssel"
+
+msgctxt "#30003"
+msgid "Language (e.g. de-DE, en-US)"
+msgstr "Sprache für TMDb-Daten (z. B. de-DE)"
+
+msgctxt "#30004"
+msgid "Country for certification (e.g. DE, US)"
+msgstr "Land für Altersfreigabe / FSK (z. B. DE)"
+
+msgctxt "#30012"
+msgid "API key for The Movie Database (TMDb)."
+msgstr "API-Schlüssel für The Movie Database (TMDb)."
+
+msgctxt "#30013"
+msgid "Language code used for plots, titles, and genres."
+msgstr "Sprachcode für Handlung, Titel und Genres (z. B. de-DE)."
+
+msgctxt "#30014"
+msgid "Country code used for age rating / certification lookup."
+msgstr "Ländercode für die Altersfreigabe / FSK-Abfrage (z. B. DE)."

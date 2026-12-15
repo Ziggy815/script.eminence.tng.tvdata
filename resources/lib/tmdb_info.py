@@ -432,8 +432,8 @@ def show_tmdb_info(query, year="", season="", epnum="", episode=""):
         ep_details=ep_details,
     )
     home_win = xbmcgui.Window(10000)
-    home_win.setProperty("eminence2.tvdata.active", "true")
+    home_win.setProperty("eminence.tng.tvdata.active", "true")
     try:
         xbmcgui.Dialog().info(li)
     finally:
-        home_win.clearProperty("eminence2.tvdata.active")
+        home_win.clearProperty("eminence.tng.tvdata.active")
