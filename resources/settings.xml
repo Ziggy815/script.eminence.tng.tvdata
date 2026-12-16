@@ -24,6 +24,16 @@
                         <heading>30004</heading>
                     </control>
                 </setting>
+                <setting id="osd_allowed_addons" type="string" label="30005" help="30015">
+                    <level>0</level>
+                    <default/>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30005</heading>
+                    </control>
+                </setting>
             </group>
         </category>
     </section>

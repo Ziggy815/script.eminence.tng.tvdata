@@ -30,6 +30,10 @@ msgctxt "#30004"
 msgid "Country for certification (e.g. DE, US)"
 msgstr "Land für Altersfreigabe / FSK (z. B. DE)"
 
+msgctxt "#30005"
+msgid "Allowed video addons for OSD (comma-separated IDs)"
+msgstr "Erlaubte Video-Addons fürs OSD (Addon-IDs, kommagetrennt)"
+
 msgctxt "#30012"
 msgid "API key for The Movie Database (TMDb)."
 msgstr "API-Schlüssel für The Movie Database (TMDb)."
@@ -41,3 +45,7 @@ msgstr "Sprachcode für Handlung, Titel und Genres (z. B. de-DE)."
 msgctxt "#30014"
 msgid "Country code used for age rating / certification lookup."
 msgstr "Ländercode für die Altersfreigabe / FSK-Abfrage (z. B. DE)."
+
+msgctxt "#30015"
+msgid "Video addon IDs allowed to open TMDb info via OSD Up key (managed in TNG skin settings)."
+msgstr "Addon-IDs, bei denen Taste Hoch im OSD die TMDb-Info öffnet (bequem in den TNG-Skin-Einstellungen auswählbar)."

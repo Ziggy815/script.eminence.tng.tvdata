@@ -11,7 +11,7 @@
         <menu id="kodi.core.main">
             <item library="default.py">
                 <label>TMDb Info</label>
-                <visible>!String.IsEmpty(ListItem.Title) + [Window.IsActive(TVGuide) | Window.IsActive(TVChannels) | Window.IsActive(TVRecordings) | Window.IsActive(TVSearch)]</visible>
+                <visible>!String.IsEmpty(ListItem.Title) + [Window.IsActive(TVGuide) | Window.IsActive(TVChannels) | Window.IsActive(TVRecordings) | Window.IsActive(TVSearch) | [!String.IsEmpty(Container.PluginName) + [String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.0)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.1)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.2)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.3)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.4)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.5)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.6)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.7)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.8)) | String.IsEqual(Container.PluginName,Skin.String(tng.osd_addon.9))]]]</visible>
             </item>
         </menu>
     </extension>

@@ -30,6 +30,10 @@ msgctxt "#30004"
 msgid "Country for certification (e.g. DE, US)"
 msgstr ""
 
+msgctxt "#30005"
+msgid "Allowed video addons for OSD (comma-separated IDs)"
+msgstr ""
+
 msgctxt "#30012"
 msgid "API key for The Movie Database (TMDb)."
 msgstr ""
@@ -40,4 +44,8 @@ msgstr ""
 
 msgctxt "#30014"
 msgid "Country code used for age rating / certification lookup."
+msgstr ""
+
+msgctxt "#30015"
+msgid "Video addon IDs allowed to open TMDb info via OSD Up key (managed in TNG skin settings)."
 msgstr ""
