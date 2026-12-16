@@ -179,7 +179,15 @@ def parse_pos_int(val):
         return None
 
 
-def build_listitem(details, media_type, country, season_num=None, ep_num=None, ep_name="", ep_details=None):
+def format_date(date_str, language="de-DE"):
+    parts = (date_str or "").strip().split("-")
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        if (language or "").lower().startswith("de"):
+            return f"{parts[2]}.{parts[1]}.{parts[0]}"
+    return (date_str or "").strip()
+
+
+def build_listitem(details, media_type, country, language="de-DE", season_num=None, ep_num=None, ep_name="", ep_details=None):
     title = details.get("title") or details.get("name") or ""
     orig_title = details.get("original_title") or details.get("original_name") or ""
     overview = details.get("overview") or ""
@@ -233,7 +241,7 @@ def build_listitem(details, media_type, country, season_num=None, ep_num=None, e
             ep_head = f"Staffel {season_num} · Folge {ep_num}"
             if ep_title:
                 ep_head = f"{ep_head}: {ep_title}"
-            ep_air = ep_details.get("air_date") or ""
+            ep_air = format_date(ep_details.get("air_date") or "", language)
             if ep_air:
                 ep_head = f"{ep_head} ({ep_air})"
             ep_plot = (ep_details.get("overview") or "").strip()
@@ -359,7 +367,7 @@ def build_listitem(details, media_type, country, season_num=None, ep_num=None, e
     return li
 
 
-def show_tmdb_info(query, year="", season="", epnum="", episode=""):
+def show_tmdb_info(query, year="", season="", epnum="", episode="", epg_plot=""):
     api_key, language, country = get_settings()
     if not api_key:
         notify("Bitte TMDb API-Key in den Addon-Einstellungen eintragen", xbmcgui.NOTIFICATION_WARNING)
@@ -403,19 +411,25 @@ def show_tmdb_info(query, year="", season="", epnum="", episode=""):
     try:
         append = "credits,release_dates,videos" if media_type == "movie" else "credits,content_ratings,videos"
         details = tmdb_get(f"/{media_type}/{tmdb_id}", {"language": language, "append_to_response": append}, api_key)
-        # Fallback: if German overview is empty, fetch English overview
-        if details and not (details.get("overview") or "").strip() and not language.lower().startswith("en"):
-            en_details = tmdb_get(f"/{media_type}/{tmdb_id}", {"language": "en-US"}, api_key)
-            if en_details and en_details.get("overview"):
-                details["overview"] = en_details["overview"]
+        # Fallback: if localized overview is empty, prefer EPG plot (for movies) before English TMDb
+        if details and not (details.get("overview") or "").strip():
+            if media_type == "movie" and epg_plot:
+                details["overview"] = epg_plot
+            elif not language.lower().startswith("en"):
+                en_details = tmdb_get(f"/{media_type}/{tmdb_id}", {"language": "en-US"}, api_key)
+                if en_details and en_details.get("overview"):
+                    details["overview"] = en_details["overview"]
 
         # Fetch specific episode details if season & episode number are known
         if details and media_type == "tv" and season_num and ep_num:
             ep_details = tmdb_get(f"/tv/{tmdb_id}/season/{season_num}/episode/{ep_num}", {"language": language}, api_key)
-            if ep_details and not (ep_details.get("overview") or "").strip() and not language.lower().startswith("en"):
-                en_ep = tmdb_get(f"/tv/{tmdb_id}/season/{season_num}/episode/{ep_num}", {"language": "en-US"}, api_key)
-                if en_ep and en_ep.get("overview"):
-                    ep_details["overview"] = en_ep["overview"]
+            if ep_details and not (ep_details.get("overview") or "").strip():
+                if epg_plot:
+                    ep_details["overview"] = epg_plot
+                elif not language.lower().startswith("en"):
+                    en_ep = tmdb_get(f"/tv/{tmdb_id}/season/{season_num}/episode/{ep_num}", {"language": "en-US"}, api_key)
+                    if en_ep and en_ep.get("overview"):
+                        ep_details["overview"] = en_ep["overview"]
     finally:
         xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
 
@@ -426,6 +440,7 @@ def show_tmdb_info(query, year="", season="", epnum="", episode=""):
         details,
         media_type,
         country,
+        language=language,
         season_num=season_num,
         ep_num=ep_num,
         ep_name=ep_name,

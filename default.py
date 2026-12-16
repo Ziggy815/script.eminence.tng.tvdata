@@ -22,25 +22,33 @@ def main():
     season = params.get("season", "")
     epnum = params.get("epnum", "")
     episode = params.get("episode", "")
+    epg_plot = params.get("plot", "")
+
+    in_pvr = xbmc.getCondVisibility(
+        "Window.IsActive(TVGuide) | Window.IsActive(TVChannels) | Window.IsActive(TVRecordings) | Window.IsActive(TVSearch) | Window.IsActive(PVRGuideInfo)"
+    )
 
     # Context menu invocation (no explicit query argument passed)
-    if not query:
-        in_pvr = xbmc.getCondVisibility(
-            "Window.IsActive(TVGuide) | Window.IsActive(TVChannels) | Window.IsActive(TVRecordings) | Window.IsActive(TVSearch) | Window.IsActive(PVRGuideInfo)"
-        )
+    if not query and in_pvr:
+        query = xbmc.getInfoLabel("ListItem.Title") or xbmc.getInfoLabel("ListItem.Label")
+        year = xbmc.getInfoLabel("ListItem.Year")
+        season = xbmc.getInfoLabel("ListItem.Season")
+        epnum = xbmc.getInfoLabel("ListItem.Episode")
+        episode = xbmc.getInfoLabel("ListItem.EpisodeName")
+
+    # Grab German EPG plot as fallback when TMDb lacks a localized overview
+    if not epg_plot:
         if in_pvr:
-            query = xbmc.getInfoLabel("ListItem.Title") or xbmc.getInfoLabel("ListItem.Label")
-            year = xbmc.getInfoLabel("ListItem.Year")
-            season = xbmc.getInfoLabel("ListItem.Season")
-            epnum = xbmc.getInfoLabel("ListItem.Episode")
-            episode = xbmc.getInfoLabel("ListItem.EpisodeName")
+            epg_plot = (xbmc.getInfoLabel("ListItem.Plot") or "").strip()
+        elif xbmc.getCondVisibility("Window.IsActive(FullscreenVideo) | Window.IsActive(VideoOSD)"):
+            epg_plot = (xbmc.getInfoLabel("VideoPlayer.Plot") or "").strip()
 
     # Standalone invocation from Program Addons -> ask user for title
     if not query:
         query = xbmcgui.Dialog().input("TMDb Suche (Film / Serie)", type=xbmcgui.INPUT_ALPHANUM)
 
     if query:
-        show_tmdb_info(query, year=year, season=season, epnum=epnum, episode=episode)
+        show_tmdb_info(query, year=year, season=season, epnum=epnum, episode=episode, epg_plot=epg_plot)
 
 
 if __name__ == "__main__":
